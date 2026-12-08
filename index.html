@@ -5679,6 +5679,20 @@ details.card .sec { padding: 14px 16px 16px; border-top: 1px solid var(--line); 
         C.doorGuide ? el("p", { cls: "value", style: "font-weight:500", text: C.doorGuide }) : null,
         C.doorCodeNotice ? el("p", { cls: "note-box", text: C.doorCodeNotice }) : null
       ]));
+      out.push(el("section", { cls: "card", id: "ddp-shared-entry-lock", "aria-labelledby": "ddp-shared-entry-lock-title" }, [
+        el("h3", { cls: "card-title", id: "ddp-shared-entry-lock-title", text: "1층 공동현관 · Building entrance" }),
+        el("figure", { style: "margin:0;border-radius:10px;overflow:hidden" }, [
+          el("div", { style: "background:#ffc400;color:#231600;text-align:center;padding:8px 4px;font-weight:800;line-height:1.25" }, [
+            el("div", { lang: "en", style: "font-size:clamp(17px,5.4vw,24px);white-space:nowrap", text: "HOLD 3 SEC to lock" }),
+            el("div", { style: "font-size:clamp(12px,3.7vw,16px);white-space:nowrap;margin-top:3px" }, [
+              el("span", { lang: "ja", text: "3秒長押しで施錠" }),
+              el("span", { text: " · " }),
+              el("span", { lang: "zh-Hans", text: "长按3秒锁门" })
+            ])
+          ]),
+          el("img", { src: "./img/guide/door_marked.jpg", alt: "1층 공동현관문. 나갈 때 아래쪽 검은색 버튼을 3초 누르면 잠긴다", style: "display:block;width:100%;height:auto" })
+        ])
+      ]));
     }
     return out.concat(sections(C.checkinMore), [bottomBack()]);
   }

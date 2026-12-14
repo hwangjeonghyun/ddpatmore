@@ -4709,7 +4709,6 @@ button { -webkit-tap-highlight-color: transparent; }
   font-family: var(--serif); font-size: 17px; color: var(--sub);
   margin: 0 0 6px; letter-spacing: 0.02em;
 }
-.stay-former { font-size: 15px; color: var(--sub); margin: 0 0 6px; line-height: 1.45; }
 .stay-motto { font-family: var(--serif); font-size: 21px; font-style: italic; margin: 0 0 10px; line-height: 1.2; }
 .stay-name {
   font-family: var(--serif); font-size: 34px; font-weight: 600;
@@ -5598,7 +5597,6 @@ details.card .sec { padding: 14px 16px 16px; border-top: 1px solid var(--line); 
     var heroText = el("div", { cls: "hero-text" }, [
       C.tagline ? el("p", { cls: "tagline", text: C.tagline }) : null,
       el("h1", { cls: "stay-name", text: C.stayName || "" }),
-      Date.now() < Date.parse("2027-04-01T00:00:00+09:00") ? el("p", { cls: "stay-former", text: ({"ko":"(구 at more ddp)","en":"(formerly at more ddp)","ja":"（旧 at more ddp）","zh-CN":"（原 at more ddp）","zh-TW":"（原 at more ddp）"})[LANG] || "" }) : null,
       el("p", { cls: "stay-motto", lang: "en", text: "see more" }),
       facts ? el("p", { cls: "summary", text: facts }) : null
     ]);

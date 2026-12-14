@@ -1,6 +1,6 @@
 /* 인터넷이 없어도 안내가 열리도록 파일을 휴대폰에 저장해 두는 장치입니다.
    index.html 이나 사진을 바꾼 뒤에는 아래 VERSION 숫자를 하나 올려 주세요. */
-var VERSION = "atmoreddp-29";
+var VERSION = "atmoreddp-30";
 var FILES = [
   "./",
   "./index.html",
@@ -26,7 +26,9 @@ var FILES = [
   "./img/guide/water-en.jpg",
   "./img/guide/water-ja.jpg",
   "./img/guide/water-zhCN.jpg",
-  "./img/guide/water-zhTW.jpg"
+  "./img/guide/water-zhTW.jpg",
+  "./img/guide/kakao-channel-qr.png",
+  "./img/guide/line-qr.png"
 ];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) {

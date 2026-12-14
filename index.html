@@ -83,8 +83,11 @@ const CONFIG = {
   // ----- 연락처 (안 쓰는 것은 "" 처럼 비워 두면 버튼이 사라집니다) -----
   hostName: "현",                     // 연락하기 화면에 나오는 이름
   phone: "",                         // 전화번호. 비워 두면 전화, 문자 버튼이 사라집니다
-  kakaoId: "Hyun_hd",                // 카카오톡 아이디. 누르면 아이디가 복사됩니다
-  kakaoLink: "",                     // 카카오톡 오픈채팅 주소(https://open.kakao.com/...). 넣으면 누를 때 바로 채팅방이 열립니다
+  kakaoId: "",                       // 카카오톡 아이디. 개인 아이디는 손님에게 보이지 않게 비워 둡니다 (카카오톡 채널을 씁니다)
+  kakaoLink: "https://pf.kakao.com/_fxmxfeX", // 카카오톡 채널 주소. 누르면 채널이 열립니다
+  kakaoChannelName: "At More & Hyun Stay", // 카카오톡 채널 이름. 연락하기 화면에 나옵니다
+  kakaoQr: "img/guide/kakao-channel-qr.png", // 카카오톡 채널 QR 사진. 비워 두면 사라집니다
+  lineQr: "img/guide/line-qr.png",   // LINE 친구 추가 QR 사진. 비워 두면 사라집니다
   airbnbMessageLink: "https://www.airbnb.co.kr/rooms/1830939968057814944",             // [에어비앤비 메시지] 버튼 주소. 비워 두면 사라집니다
   lineId: "atmorehyun",              // LINE 아이디. 누르면 LINE 친구 추가 화면이 열립니다
   whatsappNumber: "",                // WhatsApp 번호. 국가번호부터 숫자만(예: 821012345678). 비워 두면 버튼이 사라집니다
@@ -1113,6 +1116,12 @@ const CONFIG = {
     "kakaoIdLabel": "카카오톡 아이디: ",
     "btnLine": "LINE",
     "btnWhatsapp": "WhatsApp",
+    "kakaoChannelLabel": "카카오톡 채널",
+    "btnKakaoChannel": "카카오톡 채널 열기",
+    "kakaoChannelHint": "버튼을 누르면 채널이 열려요. [채팅]을 누르고 메시지를 보내 주세요. 다른 휴대폰으로 QR을 찍어도 돼요.",
+    "lineIdLabel": "LINE 아이디",
+    "btnLineAdd": "LINE 친구 추가",
+    "lineQrHint": "버튼을 누르면 LINE 친구 추가 화면이 열려요. 다른 휴대폰으로 QR을 찍어도 돼요.",
     "copied": "복사했습니다.",
     "copyFail": "복사하지 못했습니다. 글자를 길게 눌러 직접 복사해 주세요.",
     "kakaoCopied": "카카오톡 아이디를 복사했습니다. 카카오톡에서 친구 추가해 주세요.",
@@ -1971,6 +1980,12 @@ const CONFIG = {
         "kakaoIdLabel": "KakaoTalk ID: ",
         "btnLine": "LINE",
         "btnWhatsapp": "WhatsApp",
+        "kakaoChannelLabel": "KakaoTalk Channel",
+        "btnKakaoChannel": "Open KakaoTalk Channel",
+        "kakaoChannelHint": "Tap the button to open our channel, then tap Chat to send a message. You can also scan the QR code with another phone.",
+        "lineIdLabel": "LINE ID",
+        "btnLineAdd": "Add us on LINE",
+        "lineQrHint": "Tap the button to open the LINE add-friend screen. You can also scan the QR code with another phone.",
         "copied": "Copied.",
         "copyFail": "Could not copy. Please press and hold the text to copy it.",
         "kakaoCopied": "KakaoTalk ID copied. Please add it as a friend in KakaoTalk.",
@@ -2830,6 +2845,12 @@ const CONFIG = {
         "kakaoIdLabel": "カカオトークID: ",
         "btnLine": "LINE",
         "btnWhatsapp": "WhatsApp",
+        "kakaoChannelLabel": "カカオトーク チャンネル",
+        "btnKakaoChannel": "カカオトーク チャンネルを開く",
+        "kakaoChannelHint": "ボタンを押すとチャンネルが開きます。「チャット」を押してメッセージを送ってください。別のスマートフォンでQRコードを読み取ることもできます。",
+        "lineIdLabel": "LINE ID",
+        "btnLineAdd": "LINEで友だち追加",
+        "lineQrHint": "ボタンを押すとLINEの友だち追加画面が開きます。別のスマートフォンでQRコードを読み取ることもできます。",
         "copied": "コピーしました。",
         "copyFail": "コピーできませんでした。文字を長押ししてコピーしてください。",
         "kakaoCopied": "カカオトークIDをコピーしました。カカオトークで友だち追加してください。",
@@ -3689,6 +3710,12 @@ const CONFIG = {
         "kakaoIdLabel": "KakaoTalk ID: ",
         "btnLine": "LINE",
         "btnWhatsapp": "WhatsApp",
+        "kakaoChannelLabel": "KakaoTalk 频道",
+        "btnKakaoChannel": "打开 KakaoTalk 频道",
+        "kakaoChannelHint": "点击按钮即可打开频道，再点“聊天”发送消息。也可以用另一部手机扫描二维码。",
+        "lineIdLabel": "LINE ID",
+        "btnLineAdd": "添加 LINE 好友",
+        "lineQrHint": "点击按钮即可打开 LINE 添加好友页面。也可以用另一部手机扫描二维码。",
         "copied": "已复制。",
         "copyFail": "无法复制。请长按文字手动复制。",
         "kakaoCopied": "已复制 KakaoTalk ID。请在 KakaoTalk 中添加好友。",
@@ -4548,6 +4575,12 @@ const CONFIG = {
         "kakaoIdLabel": "KakaoTalk ID: ",
         "btnLine": "LINE",
         "btnWhatsapp": "WhatsApp",
+        "kakaoChannelLabel": "KakaoTalk 頻道",
+        "btnKakaoChannel": "開啟 KakaoTalk 頻道",
+        "kakaoChannelHint": "點擊按鈕即可開啟頻道，再點「聊天」傳送訊息。也可以用另一支手機掃描 QR 碼。",
+        "lineIdLabel": "LINE ID",
+        "btnLineAdd": "加入 LINE 好友",
+        "lineQrHint": "點擊按鈕即可開啟 LINE 加入好友畫面。也可以用另一支手機掃描 QR 碼。",
         "copied": "已複製。",
         "copyFail": "無法複製。請長按文字手動複製。",
         "kakaoCopied": "已複製 KakaoTalk ID。請在 KakaoTalk 中新增好友。",
@@ -4886,6 +4919,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .btn:active { opacity: 0.85; }
 .btn-row { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
 .btn-row .btn { margin-top: 0; }
+.contact-qr { background: #fff; padding: 8px; border: 1px solid var(--line); }
 .qr { display: block; width: 180px; max-width: 70%; margin: 14px auto 6px; border-radius: var(--btn); }
 .intro { font-size: 16px; color: var(--sub); margin: -8px 0 16px; padding-left: 16px; }
 
@@ -5745,18 +5779,42 @@ details.card .sec { padding: 14px 16px 16px; border-top: 1px solid var(--line); 
       btns.push(el("a", { cls: "btn", href: "tel:" + String(C.phone).replace(/[^\d+]/g, ""), text: T("btnCall") }));
       btns.push(el("a", { cls: "btn outline", href: "sms:" + String(C.phone).replace(/[^\d+]/g, ""), text: T("btnSms") }));
     }
-    if (C.kakaoLink) btns.push(el("a", { cls: "btn outline", href: C.kakaoLink, target: "_blank", rel: "noopener", text: T("btnKakao") }));
-    else if (C.kakaoId) btns.push(el("button", { cls: "btn outline", type: "button", text: T("btnKakao"), onclick: function () { copyText(C.kakaoId, T("kakaoCopied")); } }));
-    if (C.lineId) btns.push(el("a", { cls: "btn outline", href: "https://line.me/R/ti/p/~" + encodeURIComponent(C.lineId), target: "_blank", rel: "noopener", text: T("btnLine") }));
     if (C.whatsappNumber) btns.push(el("a", { cls: "btn outline", href: "https://wa.me/" + String(C.whatsappNumber).replace(/\D/g, ""), target: "_blank", rel: "noopener", text: T("btnWhatsapp") }));
     if (C.airbnbMessageLink) btns.push(el("a", { cls: "btn outline", href: C.airbnbMessageLink, target: "_blank", rel: "noopener", text: T("btnAirbnb") }));
-    btns.forEach(function (b, i) { if (i === 0) b.classList.remove("outline"); });
     out.push(el("div", { cls: "card" }, [
       el("p", { cls: "label", text: T("labelHost") }),
       el("p", { cls: "value big", text: C.hostName || "" }),
-      C.kakaoId ? el("p", { cls: "small", text: T("kakaoIdLabel") + C.kakaoId }) : null,
-      el("div", { cls: "btn-row" }, btns)
+      btns.length ? el("div", { cls: "btn-row" }, btns) : null
     ]));
+    /* 카카오톡 채널 카드: 채널 이름, QR, 채널 열기 버튼 */
+    var kakao = null, line = null;
+    if (C.kakaoLink) {
+      kakao = el("div", { cls: "card" }, [
+        el("p", { cls: "label", text: T("kakaoChannelLabel") }),
+        el("p", { cls: "value big", text: C.kakaoChannelName || "" }),
+        C.kakaoQr ? el("img", { cls: "qr contact-qr", src: C.kakaoQr, alt: "KakaoTalk Channel QR" }) : null,
+        el("p", { cls: "note", text: T("kakaoChannelHint") }),
+        el("div", { cls: "btn-row" }, [el("a", { cls: "btn", href: C.kakaoLink, target: "_blank", rel: "noopener", text: T("btnKakaoChannel") })])
+      ]);
+    } else if (C.kakaoId) {
+      kakao = el("div", { cls: "card" }, [
+        el("p", { cls: "small", text: T("kakaoIdLabel") + C.kakaoId }),
+        el("div", { cls: "btn-row" }, [el("button", { cls: "btn", type: "button", text: T("btnKakao"), onclick: function () { copyText(C.kakaoId, T("kakaoCopied")); } })])
+      ]);
+    }
+    /* LINE 카드: 아이디, QR, 친구 추가 버튼 */
+    if (C.lineId) {
+      line = el("div", { cls: "card" }, [
+        el("p", { cls: "label", text: T("lineIdLabel") }),
+        el("p", { cls: "value big", text: C.lineId }),
+        C.lineQr ? el("img", { cls: "qr contact-qr", src: C.lineQr, alt: "LINE QR" }) : null,
+        el("p", { cls: "note", text: T("lineQrHint") }),
+        el("div", { cls: "btn-row" }, [el("a", { cls: "btn", href: "https://line.me/R/ti/p/~" + encodeURIComponent(C.lineId), target: "_blank", rel: "noopener", text: T("btnLineAdd") })])
+      ]);
+    }
+    /* 한국어는 카카오톡 채널 먼저, 외국어는 LINE 먼저 */
+    if (LANG === "ko") { if (kakao) out.push(kakao); if (line) out.push(line); }
+    else { if (line) out.push(line); if (kakao) out.push(kakao); }
     out.push(bottomBack());
     return out;
   }

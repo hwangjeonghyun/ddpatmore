@@ -5,7 +5,7 @@
    - 내 폰을 통계에서 빼려면 가이드주소?notrack=1 을 한 번 여세요. 다시 세려면 ?notrack=0 */
 (function () {
   try {
-    var TRACK_URL = "https://guide-stats-wheat.vercel.app/api/track";
+    var TRACK_URL = "https://guide-stats-wheat.vercel.app/api/e";
     var GUIDE = { "hyunstay.atmorestay.com": "01", "hongdae.atmorestay.com": "02", "ddp.atmorestay.com": "03" }[location.hostname] || "test";
     var NOTRACK_KEY = "atmore_notrack";
     var DAY_KEY = "atmore_track_day";
@@ -30,12 +30,11 @@
         if (timer) { clearTimeout(timer); timer = null; }
         if (off || !queue.length) return;
         var body = JSON.stringify({ g: GUIDE, e: queue.splice(0, 30) });
-        var sent = false;
-        if (navigator.sendBeacon) {
-          try { sent = navigator.sendBeacon(TRACK_URL, new Blob([body], { type: "text/plain" })); } catch (e) {}
-        }
-        if (!sent && window.fetch) {
-          fetch(TRACK_URL, { method: "POST", body: body, keepalive: true, headers: { "Content-Type": "text/plain" } }).catch(function () {});
+        // fetch(keepalive)를 먼저 써요. sendBeacon은 광고 차단기가 막는 경우가 많아서 예비로만 써요.
+        if (window.fetch) {
+          fetch(TRACK_URL, { method: "POST", body: body, keepalive: true, mode: "cors", credentials: "omit", headers: { "Content-Type": "text/plain" } }).catch(function () {});
+        } else if (navigator.sendBeacon) {
+          try { navigator.sendBeacon(TRACK_URL, new Blob([body], { type: "text/plain" })); } catch (e) {}
         }
       } catch (e) {}
     }

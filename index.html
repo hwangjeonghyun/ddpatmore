@@ -5135,6 +5135,7 @@ details.card .sec { padding: 14px 16px 16px; border-top: 1px solid var(--line); 
 .exp-empty { color: var(--sub); text-align: center; padding: 24px 0; }
 .hide { display: none !important; }
 </style>
+<script src="guide-tracking.js" async></script>
 </head>
 <body>
 <div id="app"></div>
@@ -5399,6 +5400,15 @@ details.card .sec { padding: 14px 16px 16px; border-top: 1px solid var(--line); 
   }
 
   /* ---------- 안내 칸 그리기 ---------- */
+  /* 이용 통계: 버튼에 이름표(data-track)를 붙여요. 실패해도 화면에는 영향 없어요 */
+  function tagTrack(node, name, place) {
+    try {
+      if (!node || !name) return node;
+      var list = node.matches && node.matches("a,button") ? [node] : Array.prototype.slice.call(node.querySelectorAll("a,button"));
+      list.forEach(function (n) { n.setAttribute("data-track", name); if (place) n.setAttribute("data-track-place", place); });
+    } catch (e) {}
+    return node;
+  }
   function linkBtn(l, outline) {
     if (!l || !l.url) return null;
     return el("a", { cls: "btn" + (outline === false ? "" : " outline"), href: l.url, target: "_blank", rel: "noopener", text: l.label || l.url });
@@ -5447,6 +5457,7 @@ details.card .sec { padding: 14px 16px 16px; border-top: 1px solid var(--line); 
         linkBtn({ label: T("btnNaverMap"), url: "https://map.naver.com/p/search/" + encodeURIComponent(pq) }),
         linkBtn({ label: T("btnGoogleMap"), url: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(pq) + (s.place.gid ? "&query_place_id=" + encodeURIComponent(s.place.gid) : "") })
       ]));
+      tagTrack(box.lastChild, "place_map", pq);
       return box;
     }
     var links = arr(s.links).filter(function (l) { return l && l.url; });
@@ -5570,7 +5581,7 @@ details.card .sec { padding: 14px 16px 16px; border-top: 1px solid var(--line); 
     if (hidden || isStandalone()) return null;
     var box = el("div", { cls: "install" });
     box.appendChild(el("div", { cls: "install-text", text: X("installText") }));
-    box.appendChild(el("button", { cls: "install-btn", type: "button", text: X("installBtn"), onclick: startInstall }));
+    box.appendChild(el("button", { cls: "install-btn", type: "button", "data-track": "install_save", text: X("installBtn"), onclick: startInstall }));
     box.appendChild(el("button", { cls: "install-x", type: "button", "aria-label": X("close"), text: "×", onclick: function () {
       try { localStorage.setItem(INSTALL_KEY, "1"); } catch (e) {}
       box.remove();
@@ -5649,7 +5660,7 @@ details.card .sec { padding: 14px 16px 16px; border-top: 1px solid var(--line); 
           el("span", { cls: "v", text: C.wifiName }),
           C.wifiPassword ? el("span", { cls: "v", text: C.wifiPassword }) : null
         ]),
-        C.wifiPassword ? el("button", { type: "button", text: T("btnCopyPassword"), onclick: function () { copyText(C.wifiPassword); } }) : null
+        C.wifiPassword ? el("button", { type: "button", "data-track": "copy_wifi", text: T("btnCopyPassword"), onclick: function () { copyText(C.wifiPassword); } }) : null
       ]) : null
     ]);
 
@@ -5702,7 +5713,7 @@ details.card .sec { padding: 14px 16px 16px; border-top: 1px solid var(--line); 
       el("p", { cls: "label", text: T("labelAddress") }),
       el("p", { cls: "value", text: C.address || "" }),
       arr(C.addressExtra).length ? el("div", null, arr(C.addressExtra).map(function (t) { return el("p", { cls: "small", text: t }); })) : null,
-      el("button", { cls: "btn", type: "button", text: T("btnCopyAddress"), onclick: function () { copyText(C.address || ""); } }),
+      el("button", { cls: "btn", type: "button", "data-track": "copy_address", text: T("btnCopyAddress"), onclick: function () { copyText(C.address || ""); } }),
       el("div", { cls: "btn-row" }, [
         el("a", { cls: "btn outline", href: mapUrl("naver"), target: "_blank", rel: "noopener", text: T("btnNaverMap") }),
         el("a", { cls: "btn outline", href: mapUrl("kakao"), target: "_blank", rel: "noopener", text: T("btnKakaoMap") }),
@@ -5740,7 +5751,7 @@ details.card .sec { padding: 14px 16px 16px; border-top: 1px solid var(--line); 
       el("div", { cls: "field" }, [el("p", { cls: "label", text: T("labelWifiName") }), el("p", { cls: "value big mono", text: C.wifiName || "" })]),
       C.wifiName2 ? el("div", { cls: "field" }, [el("p", { cls: "label", text: T("labelWifiName2") }), el("p", { cls: "value mono", text: C.wifiName2 })]) : null,
       el("div", { cls: "field" }, [el("p", { cls: "label", text: T("labelWifiPassword") }), el("p", { cls: "value big mono", text: C.wifiPassword || "" })]),
-      C.wifiPassword ? el("button", { cls: "btn", type: "button", text: T("btnCopyPassword"), onclick: function () { copyText(C.wifiPassword); } }) : null
+      C.wifiPassword ? el("button", { cls: "btn", type: "button", "data-track": "copy_wifi", text: T("btnCopyPassword"), onclick: function () { copyText(C.wifiPassword); } }) : null
     ]);
     out.push(card);
     if (C.wifiQr) {
@@ -5799,7 +5810,7 @@ details.card .sec { padding: 14px 16px 16px; border-top: 1px solid var(--line); 
     } else if (C.kakaoId) {
       kakao = el("div", { cls: "card" }, [
         el("p", { cls: "small", text: T("kakaoIdLabel") + C.kakaoId }),
-        el("div", { cls: "btn-row" }, [el("button", { cls: "btn", type: "button", text: T("btnKakao"), onclick: function () { copyText(C.kakaoId, T("kakaoCopied")); } })])
+        el("div", { cls: "btn-row" }, [el("button", { cls: "btn", type: "button", "data-track": "contact_kakao", text: T("btnKakao"), onclick: function () { copyText(C.kakaoId, T("kakaoCopied")); } })])
       ]);
     }
     /* LINE 카드: 아이디, QR, 친구 추가 버튼 */
@@ -6683,6 +6694,7 @@ details.card .sec { padding: 14px 16px 16px; border-top: 1px solid var(--line); 
       if (!q) return;
       var words = activeTerms || q.split(/\s+/);
       var found = runSearch(q, activeTerms);
+      try { if (window.atmoreTrack) window.atmoreTrack.trackSearch(q, found.length); } catch (e) {}
       if (!found.length) {
         results.appendChild(el("div", { cls: "search-empty" }, [
           el("p", { text: ST("none") }),
